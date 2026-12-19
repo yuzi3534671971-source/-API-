@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: api-relay
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev --registry=https://registry.npmmirror.com
+    startCommand: node server/index.mjs
+    healthCheckPath: /api/public/site
+    envVars:
+      - key: NODE_VERSION
+        value: 24.0.0
+      - key: DB_FILE
+        value: /opt/render/project/src/data/relay.db
+      - key: MOCK_PAY
+        value: "1"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: UPSTREAMS
+        sync: false
+      - key: PRICING
+        sync: false
+      - key: EPAY_GATEWAY
+        sync: false
+      - key: EPAY_PID
+        sync: false
+      - key: EPAY_KEY
+        sync: false

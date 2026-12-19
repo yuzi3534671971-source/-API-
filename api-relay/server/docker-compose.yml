@@ -1,0 +1,35 @@
+# 免费 VPS 部署（Oracle Always Free / 任何 $0 机器）
+# 用法：
+#   docker compose up -d
+#   docker compose exec app sh -c "echo 'UPSTREAMS=...' > /dev/null"   # 配置在 .env
+#
+# .env 里填：
+#   ADMIN_TOKEN=随机长串
+#   UPSTREAMS=[{"name":"deepseek","base":"https://api.deepseek.com/v1","key":"sk-xxx","models":["deepseek-chat"],"weight":1}]
+#   PRICING={"deepseek-chat":{"in":0.6,"out":2.4},"*":{"in":3,"out":12}}
+#   SITE_NAME=你的站名
+
+services:
+  app:
+    build: .
+    image: api-relay:latest
+    container_name: api-relay
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?请在 .env 设置 ADMIN_TOKEN}
+      UPSTREAMS: ${UPSTREAMS:?请在 .env 设置 UPSTREAMS}
+      PRICING: ${PRICING:?请在 .env 设置 PRICING}
+      SITE_NAME: ${SITE_NAME:-Relay API}
+      SITE_TAGLINE: ${SITE_TAGLINE:-一个密钥，接入主流大模型。}
+    volumes:
+      - relay-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8787/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  relay-data:

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay API — 一个密钥，接入主流大模型</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<nav class="landing-nav">
+  <div class="brand" style="padding:0"><span class="mark">R</span><span id="siteName">Relay API</span></div>
+  <div class="links">
+    <a href="#pricing">模型价格</a>
+    <a href="#status" class="hide-sm">模型状态</a>
+    <a href="/app#docs" class="hide-sm">API 文档</a>
+    <a href="/app">控制台</a>
+    <a class="btn primary" href="/app">免费注册</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>一个密钥，<br><em>接入主流大模型。</em></h1>
+    <p class="lead" id="tagline">OpenAI 兼容 · 按量计费 · 国内直连 · 注册即送体验额度</p>
+    <div class="cta">
+      <a class="btn primary" href="/app">免费注册，立即接入</a>
+      <a class="btn" href="#pricing">查看价格</a>
+    </div>
+    <div class="stats-line">
+      <div><b id="statModels">—</b>可用模型</div>
+      <div><b id="statUp">—</b>当前在线</div>
+      <div><b>OpenAI</b>SDK 兼容</div>
+    </div>
+  </div>
+  <div>
+    <div class="codebox" id="heroCode">curl https://你的域名/v1/chat/completions \
+  -H "Authorization: Bearer sk-relay-你的Key" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"openai","messages":[{"role":"user","content":"你好"}]}'
+<button class="copy" onclick="copyHero(this)">复制</button></div>
+    <p class="small muted" style="margin-top:10px">只改 base_url 和 api_key，原有 OpenAI SDK 代码直接可用。</p>
+  </div>
+</header>
+
+<section class="section" id="pricing">
+  <h2>模型与价格</h2>
+  <p class="desc">按量计费，价格单位 ¥ / 百万 tokens。输入、输出分别计价。</p>
+  <div class="card" style="padding:0">
+    <div class="table-wrap">
+      <table class="table" id="priceTable">
+        <thead><tr><th>模型</th><th>状态</th><th class="r">输入价</th><th class="r">输出价</th><th>备注</th></tr></thead>
+        <tbody><tr><td colspan="5" class="empty">加载中…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="status">
+  <h2>模型速度与可用性</h2>
+  <p class="desc">服务端每 5 分钟对每个模型做一次真实探活，展示首字延迟（TTFT）、输出速度与可用率。</p>
+  <div class="card" style="padding:0">
+    <div class="table-wrap">
+      <table class="table" id="statusTable">
+        <thead><tr><th>模型</th><th>状态</th><th>速度</th><th class="r">首字延迟</th><th class="r">输出速度</th><th>24h 可用率</th></tr></thead>
+        <tbody><tr><td colspan="6" class="empty">加载中…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>为什么选择我们</h2>
+  <div class="features">
+    <div class="feature"><h4>OpenAI SDK 兼容</h4><p>只改 base_url 和 api_key，现有代码与客户端（Cherry Studio、ChatBox、Dify、Cursor）直接接入。</p></div>
+    <div class="feature"><h4>按量计费，透明可控</h4><p>每次调用记录 token 与费用，余额不足自动停用，不欠费、不超支。</p></div>
+    <div class="feature"><h4>上游自动容灾</h4><p>多上游加权路由，失败自动冷却切换，上游故障不会让你被扣费。</p></div>
+    <div class="feature"><h4>每日签到送额度</h4><p>每天签到领取免费额度，连续签到第 7 天翻倍，先试后充。</p></div>
+    <div class="feature"><h4>国内支付</h4><p>支持支付宝/微信聚合支付与卡密兑换，到账自动开通。</p></div>
+    <div class="feature"><h4>分销分成</h4><p>邀请好友注册使用，充值消费自动返佣，可申请提现。</p></div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div id="footName">Relay API</div>
+  <div style="margin-top:6px">ICP 备案号占位 · 服务条款 · 隐私政策</div>
+</footer>
+
+<div id="toast"></div>
+<script>
+const fmtYuan = (micro) => '¥' + (Number(micro || 0) / 1e6).toFixed(2);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copyHero(btn){
+  const box = btn.parentElement;
+  const text = box.innerText.replace(/^复制\s*$|复制$/m,'').trim();
+  navigator.clipboard?.writeText(text).then(()=>toast('已复制')).catch(()=>{});
+}
+function toast(msg){
+  const t = document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.getElementById('toast').appendChild(t); setTimeout(()=>t.remove(), 2200);
+}
+const SPEED = { ultra:'极速', fast:'快', medium:'中', slow:'慢' };
+const STATUS = { up:'在线', degraded:'降级', down:'故障', unknown:'待探测' };
+
+async function load(){
+  try {
+    const r = await fetch('/api/public/site');
+    const d = await r.json();
+    document.getElementById('siteName').textContent = d.site_name;
+    document.getElementById('footName').textContent = d.site_name;
+    document.getElementById('tagline').textContent = d.tagline;
+    document.getElementById('statModels').textContent = d.summary.total;
+    document.getElementById('statUp').textContent = d.summary.up;
+    const stMap = new Map(d.models.map(m => [m.model, m]));
+    const pt = document.querySelector('#priceTable tbody');
+    pt.innerHTML = d.pricing.map(p => {
+      const st = stMap.get(p.model) || {};
+      const dot = `<span class="dot ${st.status || 'unknown'}"></span>`;
+      return `<tr>
+        <td><code>${esc(p.model)}</code></td>
+        <td>${dot} <span class="small muted">${STATUS[st.status] || '待探测'}</span></td>
+        <td class="r num">${fmtYuan(p.price_in_micro)}</td>
+        <td class="r num">${fmtYuan(p.price_out_micro)}</td>
+        <td>${p.free_eligible ? '<span class="badge accent">免费额度可用</span>' : '<span class="badge">需充值</span>'}</td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="5" class="empty">暂无模型</td></tr>';
+
+    const stb = document.querySelector('#statusTable tbody');
+    stb.innerHTML = d.models.map(m => {
+      const up = m.uptime_pct == null ? '—' : m.uptime_pct + '%';
+      const barCls = m.status === 'up' ? '' : m.status === 'degraded' ? 'warn' : 'down';
+      return `<tr>
+        <td><code>${esc(m.model)}</code></td>
+        <td><span class="dot ${m.status}"></span> <span class="small">${STATUS[m.status]}</span></td>
+        <td>${m.speed ? `<span class="badge accent">${SPEED[m.speed]}</span>` : '<span class="muted">—</span>'}</td>
+        <td class="r num">${m.ttft_p50_ms != null ? m.ttft_p50_ms + ' ms' : '—'}</td>
+        <td class="r num">${m.tps_avg != null ? m.tps_avg + ' tok/s' : '—'}</td>
+        <td>${m.uptime_pct != null ? `<div class="inline"><div class="prog ${barCls}"><i style="width:${m.uptime_pct}%"></i></div><span class="num small">${up}</span></div>` : '<span class="muted small">暂无数据</span>'}</td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="6" class="empty">暂无数据</td></tr>';
+
+    const origin = location.origin;
+    document.getElementById('heroCode').innerHTML = esc(`curl ${origin}/v1/chat/completions \\
+  -H "Authorization: Bearer sk-relay-你的Key" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"${d.pricing[0]?.model || 'openai'}","messages":[{"role":"user","content":"你好"}]}'`) + '<button class="copy" onclick="copyHero(this)">复制</button>';
+  } catch(e) { console.error(e); }
+}
+load();
+</script>
+</body>
+</html>

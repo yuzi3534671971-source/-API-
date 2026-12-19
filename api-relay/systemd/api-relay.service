@@ -1,0 +1,22 @@
+[Unit]
+Description=API Relay (node server)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/api-relay
+Environment=PORT=8787
+Environment=DB_FILE=/opt/api-relay/data/relay.db
+Environment=ADMIN_TOKEN=CHANGE_ME
+Environment=UPSTREAMS=CHANGE_ME
+Environment=PRICING=CHANGE_ME
+Environment=SITE_NAME=Relay API
+Environment=INJECT_STREAM_USAGE=1
+ExecStart=/usr/bin/node server/serve.mjs
+Restart=always
+RestartSec=3
+# 低内存机器友好：限制单进程内存，Node 会自行 GC
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>控制台 — Relay API</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<!-- 登录/注册 -->
+<div id="authView" class="auth-wrap hidden">
+  <div class="auth-card">
+    <div class="brand" style="padding:0 0 14px"><span class="mark">R</span><span>Relay API</span></div>
+    <h1 id="authTitle">登录控制台</h1>
+    <p class="sub" id="authSub">使用邮箱登录，管理密钥、余额与用量。</p>
+    <div class="err-text" id="authErr"></div>
+    <div class="field"><label>邮箱</label><input class="input" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field"><label>密码</label><input class="input" id="authPass" type="password" autocomplete="current-password" placeholder="至少 6 位"></div>
+    <div class="field hidden" id="inviteField"><label>邀请码（选填）</label><input class="input" id="authInvite" placeholder="分销商邀请码"></div>
+    <button class="btn primary" style="width:100%;height:40px" id="authSubmit">登录</button>
+    <div class="auth-switch"><span id="authSwitchText">还没有账号？</span> <a href="#" id="authSwitch">注册</a></div>
+    <div class="auth-switch" style="margin-top:8px"><a href="/">返回首页</a></div>
+  </div>
+</div>
+
+<!-- 控制台 -->
+<div id="appView" class="shell hidden">
+  <aside class="side" id="side">
+    <div class="brand"><span class="mark">R</span><span id="sideBrand">Relay API</span></div>
+    <nav class="nav" id="nav">
+      <a href="#quickstart" data-r="quickstart">快速开始</a>
+      <a href="#overview" data-r="overview">概览</a>
+      <a href="#keys" data-r="keys">API 密钥</a>
+      <a href="#models" data-r="models">模型列表</a>
+      <a href="#usage" data-r="usage">用量与账单</a>
+      <a href="#topup" data-r="topup">充值</a>
+      <a href="#orders" data-r="orders">订单记录</a>
+      <a href="#checkin" data-r="checkin">每日签到</a>
+      <div class="sep">更多</div>
+      <a href="#reseller" data-r="reseller">分销推广</a>
+      <a href="#docs" data-r="docs">API 文档</a>
+      <a href="#admin" data-r="admin" id="navAdmin" class="hidden">平台管理</a>
+    </nav>
+    <div class="side-foot">
+      <div id="sideEmail" style="word-break:break-all"></div>
+      <div style="margin-top:6px"><a href="#" id="logoutBtn">退出登录</a></div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div class="inline"><button class="menu-btn" id="menuBtn">☰</button><span class="title" id="pageTitle">快速开始</span></div>
+      <div class="bal">
+        <span class="hide-sm">付费余额 <b class="num" id="topBalance">—</b></span>
+        <span class="hide-sm">免费额度 <b class="num" id="topFree">—</b></span>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

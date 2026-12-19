@@ -1,0 +1,73 @@
+[
+  {
+    "name": "pollinations",
+    "base": "https://text.pollinations.ai/openai",
+    "key": "",
+    "models": [
+      "openai"
+    ],
+    "weight": 1
+  },
+  {
+    "name": "openrouter",
+    "base": "https://openrouter.ai/api/v1",
+    "key": "PASTE_OPENROUTER_KEY",
+    "models": [
+      "z-ai/glm-5.3:free",
+      "google/gemma-4-31b-it:free",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "liquid/lfm-3-1.7b:free"
+    ],
+    "weight": 2
+  },
+  {
+    "name": "modelscope",
+    "base": "https://api-inference.modelscope.cn/v1",
+    "key": "PASTE_MODELSCOPE_TOKEN",
+    "models": [
+      "deepseek-ai/DeepSeek-V4.1-Flash",
+      "deepseek-ai/DeepSeek-V4-Pro",
+      "Qwen/Qwen3.5-27B",
+      "Qwen/Qwen3.8-Flash-Next",
+      "ZhipuAI/GLM-4.7-Flash",
+      "moonshotai/Kimi-K3.1-Pro",
+      "MiniMax/MiniMax-M3"
+    ],
+    "weight": 3
+  },
+  {
+    "name": "nvidia",
+    "base": "https://integrate.api.nvidia.com/v1",
+    "key": "PASTE_NVIDIA_KEY",
+    "models": [
+      "moonshotai/kimi-k3.1-pro",
+      "minimaxai/minimax-m3.1-flash",
+      "z-ai/glm-5.3-flash",
+      "google/gemma-3-12b-it",
+      "qwen/qwen4-35b-a3b"
+    ],
+    "weight": 2
+  },
+  {
+    "name": "sambanova",
+    "base": "https://api.sambanova.ai/v1",
+    "key": "PASTE_SAMBANOVA_KEY",
+    "models": [
+      "GLM-5.3",
+      "MiniMax-M3.1-Flash",
+      "gemma-4-31B-it",
+      "gpt-oss-120b"
+    ],
+    "weight": 2
+  },
+  {
+    "name": "zhipu",
+    "base": "https://open.bigmodel.cn/api/paas/v4",
+    "key": "PASTE_ZHIPU_KEY",
+    "models": [
+      "glm-4-flash"
+    ],
+    "weight": 1
+  }
+]

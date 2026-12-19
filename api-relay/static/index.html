@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay API — 一个密钥，接入主流大模型</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<nav class="landing-nav">
+  <div class="brand" style="padding:0"><span class="mark">R</span><span>Relay API</span></div>
+  <div class="links">
+    <a href="#pricing">模型价格</a>
+    <a href="#features">为什么</a>
+    <a href="#start">快速开始</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>一个密钥，<br><em>接入主流大模型。</em></h1>
+    <p class="lead">OpenAI 兼容 · 按量计费 · 国内直连 · 注册即送体验额度 · 每日签到领免费 token</p>
+    <div class="cta">
+      <a class="btn primary" href="#start">立即接入</a>
+      <a class="btn" href="#pricing">查看价格</a>
+    </div>
+    <div class="stats-line">
+      <div><b>23</b>可用模型</div>
+      <div><b>6</b>家上游</div>
+      <div><b>OpenAI</b>SDK 兼容</div>
+    </div>
+  </div>
+  <div>
+    <div class="codebox">curl https://你的域名/v1/chat/completions \
+  -H "Authorization: Bearer sk-relay-你的Key" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"openai","messages":[{"role":"user","content":"你好"}]}'</div>
+    <p class="small muted" style="margin-top:10px">只改 base_url 和 api_key，原有 OpenAI SDK 代码直接可用。</p>
+  </div>
+</header>
+
+<section class="section" id="pricing">
+  <h2>模型与价格</h2>
+  <p class="desc">按量计费，价格单位 ¥ / 百万 tokens。输入、输出分别计价。</p>
+  <div class="card" style="padding:0">
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>模型</th><th class="r">输入价</th><th class="r">输出价</th><th>备注</th></tr></thead>
+        <tbody><tr><td><code>GLM-5.3</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>MiniMax-M3.1-Flash</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>MiniMax/MiniMax-M3</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>Qwen/Qwen3.5-27B</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>Qwen/Qwen3.8-Flash-Next</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>ZhipuAI/GLM-4.7-Flash</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>deepseek-ai/DeepSeek-V4-Pro</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>deepseek-ai/DeepSeek-V4.1-Flash</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>gemma-4-31B-it</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>glm-4-flash</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>google/gemma-3-12b-it</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>google/gemma-4-31b-it:free</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>gpt-oss-120b</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>liquid/lfm-3-1.7b:free</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>minimaxai/minimax-m3.1-flash</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>moonshotai/Kimi-K3.1-Pro</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>moonshotai/kimi-k3.1-pro</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>nvidia/nemotron-3-ultra-550b-a55b:free</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>nvidia/nemotron-3.5-super-vl:free</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>openai</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>qwen/qwen4-35b-a3b</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>z-ai/glm-5.3-flash</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr>
+<tr><td><code>z-ai/glm-5.3:free</code></td><td class="r num">¥0.00</td><td class="r num">¥0.00</td><td><span class="badge accent">免费额度可用</span></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <h2>为什么选择我们</h2>
+  <div class="features">
+    <div class="feature"><h4>OpenAI SDK 兼容</h4><p>只改 base_url 和 api_key，现有代码与 Cherry Studio、ChatBox、Dify、Cursor 等客户端直接接入。</p></div>
+    <div class="feature"><h4>按量计费，透明可控</h4><p>每次调用记录 token 与费用，余额不足自动停用，不欠费、不超支。</p></div>
+    <div class="feature"><h4>上游自动容灾</h4><p>多上游加权路由，失败自动冷却切换，上游故障不会让你被扣费。</p></div>
+    <div class="feature"><h4>每日签到送额度</h4><p>每天签到领取免费额度，连续签到第 7 天翻倍，先试后充。</p></div>
+    <div class="feature"><h4>国内支付</h4><p>支持支付宝/微信聚合支付与卡密兑换，到账自动开通。</p></div>
+    <div class="feature"><h4>分销分成</h4><p>邀请好友注册使用，充值消费自动返佣，可申请提现。</p></div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <h2>快速开始</h2>
+  <p class="desc">接入步骤：注册账号 → 复制 API Key → 把 Base URL 设为 <code>https://你的域名/v1</code>。</p>
+  <div class="card">
+    <div class="codebox">from openai import OpenAI
+client = OpenAI(base_url="https://你的域名/v1", api_key="sk-relay-你的Key")
+resp = client.chat.completions.create(model="openai", messages=[{"role":"user","content":"你好"}])
+print(resp.choices[0].message.content)</div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div>Relay API</div>
+  <div style="margin-top:6px">ICP 备案号占位 · 服务条款 · 隐私政策</div>
+</footer>
+</body>
+</html>

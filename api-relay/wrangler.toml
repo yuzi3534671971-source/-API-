@@ -1,0 +1,53 @@
+# API Relay — Cloudflare Workers 配置
+# 敏感值（上游 key、管理令牌）不要写在这里，用 wrangler secret put 注入。
+
+name = "api-relay"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# 免费额度：10 万请求/天。跑起来赚钱后再开 Workers Paid（$5/月）。
+# [[observability]]  # 需要付费版才稳定可用，默认关闭
+
+[[d1_databases]]
+binding = "DB"
+database_name = "api-relay"
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+
+[vars]
+# 上游列表：JSON 字符串。每个上游 = 一个 OpenAI 兼容的服务。
+# base 必须写到版本前缀（/v1），转发时拼上 /chat/completions 等子路径。
+UPSTREAMS = """
+[
+  {
+    "name": "deepseek",
+    "base": "https://api.deepseek.com/v1",
+    "key": "REPLACE_ME",
+    "models": ["deepseek-chat", "deepseek-reasoner"],
+    "weight": 1
+  }
+]
+"""
+
+# 对用户的售价，单位：美元 / 100 万 tokens。
+# 真实成本通常为官价的 60%~90%，售价按 1.5x~3x 加成。
+# "*" 是兜底价：任何没单列的模型都按它算，防止漏配导致亏本。
+PRICING = """
+{
+  "deepseek-chat":     { "in": 0.6, "out": 2.4 },
+  "deepseek-reasoner": { "in": 1.2, "out": 4.0 },
+  "*":                 { "in": 3.0, "out": 12.0 }
+}
+"""
+
+# 模型别名：用户请求左边的名字，实际打到右边（可选）
+ALIASES = """
+{
+  "gpt-4o-mini": "deepseek-chat",
+  "gpt-4o": "deepseek-chat"
+}
+"""
+
+INJECT_STREAM_USAGE = "1"
+SITE_NAME = "Relay API"
+SITE_TAGLINE = "一个密钥，接入主流大模型。OpenAI 兼容，按量计费。"
